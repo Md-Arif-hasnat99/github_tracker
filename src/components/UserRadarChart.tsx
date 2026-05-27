@@ -9,6 +9,8 @@ import {
   Tooltip,
 } from 'recharts';
 
+import { TooltipProps } from 'recharts';
+
 export interface RadarRawData {
   coding: number;      // Total Commits
   collaboration: number; // Pull Requests
@@ -31,9 +33,9 @@ const DEFAULT_MAX_VALUES: RadarRawData = {
   consistency: 30, // Assuming 30 days is a 'perfect' streak
 };
 
-const CustomTooltip = ({ active, payload }: any) => {
+const CustomTooltip = ({ active, payload }: TooltipProps<number, string>) => {
   if (active && payload && payload.length) {
-    const data = payload[0].payload;
+    const data = payload[0].payload as { subject: string; raw: number };
     return (
       <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-md p-3 z-50">
         <p className="font-semibold text-gray-800 dark:text-gray-200 mb-1">{data.subject}</p>
@@ -53,6 +55,7 @@ export const UserRadarChart: React.FC<UserRadarChartProps> = ({
   const chartData = useMemo(() => {
     // Math ensures values plot from 0 to 100 on the graph based on realistic limits
     const normalize = (val: number, max: number) => {
+      if (typeof val !== 'number' || isNaN(val)) return 0;
       const normalizedValue = Math.min((val / max) * 100, 100);
       // Fallback in case raw data is slightly negative/faulty
       return Math.max(normalizedValue, 0); 

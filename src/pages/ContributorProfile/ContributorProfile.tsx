@@ -29,6 +29,9 @@ export default function ContributorProfile() {
       try {
         const userRes = await fetch(`https://api.github.com/users/${username}`);
         const userData = await userRes.json();
+        if (!userRes.ok) {
+          throw new Error(userData.message || "User not found");
+        }
         setProfile(userData);
 
         // Fetch PRs
@@ -61,7 +64,7 @@ export default function ContributorProfile() {
         // Doing a real accurate GitHub streak via REST API is complex without a GraphQL heavy payload,
         // so we'll assign a simulated value to ensure the radar chart renders beautifully for UX presentation purposes
         // derived deterministically from their user ID.
-        const mockStreak = (userData.id % 25) + 5; 
+        const mockStreak = userData.id ? (userData.id % 25) + 5 : 0; 
 
         setRadarData({
           coding: commitsData.total_count || 0,

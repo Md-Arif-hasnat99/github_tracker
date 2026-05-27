@@ -238,6 +238,20 @@ const Home: React.FC = () => {
             >
                 Fetch Data
             </Button>
+            {username && issues.length + prs.length > 0 && (
+                <Button
+                    variant="outlined"
+                    href={`/contributor/${username}`}
+                    target="_blank"
+                    sx={{
+                        minWidth: "150px",
+                        minHeight: "55px",
+                        alignSelf: "flex-start"
+                    }}
+                >
+                    View 5D Profile
+                </Button>
+            )}
           </Box>
         </form>
       </Paper>
